@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { createEmployee, updateEmployee } from '../api/employeeApi'
 
-const empty = { firstName: '', lastName: '', projectName: '', email: '', position: '', salary: '', hiredDate: '' }
+const empty = { firstName: '', lastName: '', projectName: '', email: '', position: '', salary: '', hiredDate: '',address: '' }
 
 export default function EmployeeForm({ existing, onSaved }) {
   const [form, setForm] = useState(existing || empty)
@@ -9,7 +9,7 @@ export default function EmployeeForm({ existing, onSaved }) {
   const [error, setError] = useState('')
 
   // maximum lengths for fields
-  const maxLengths = { firstName: 800, lastName: 150, projectName: 500, position: 200 }
+  const maxLengths = { firstName: 800, lastName: 150, projectName: 500, position: 200, email: 200 }
 
   React.useEffect(() => {
     setForm(existing || empty)
@@ -25,7 +25,7 @@ export default function EmployeeForm({ existing, onSaved }) {
     setError('')
 
     // client-side length validation
-    for (const key of ['firstName', 'lastName', 'projectName', 'position']) {
+    for (const key of ['firstName', 'lastName', 'projectName', 'position', 'email']) {
       const val = form[key] || ''
       if (val.length > (maxLengths[key] || Infinity)) {
         setError(`${key} must be at most ${maxLengths[key]} characters`)
@@ -65,7 +65,7 @@ export default function EmployeeForm({ existing, onSaved }) {
       <input name="projectName" value={form.projectName} onChange={handleChange} maxLength={maxLengths.projectName} />
 
       <label>Email</label>
-      <input name="email" type="email" value={form.email} onChange={handleChange} required />
+      <input name="email" type="email" value={form.email} onChange={handleChange} required maxLength={maxLengths.email}/>
 
       <label>Position</label>
       <input name="position" value={form.position} onChange={handleChange} maxLength={maxLengths.position} />
@@ -75,6 +75,9 @@ export default function EmployeeForm({ existing, onSaved }) {
 
       <label>Hired date</label>
       <input name="hiredDate" type="date" value={form.hiredDate} onChange={handleChange} />
+
+      <label>Address</label>
+      <input name="address" value={form.address} onChange={handleChange}/>
 
       <div>
         <button type="submit" disabled={loading}>{loading ? 'Saving...' : (form.id ? 'Update' : 'Create')}</button>
